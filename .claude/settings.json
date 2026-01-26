@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/hooks/send_email_notification",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

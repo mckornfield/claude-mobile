@@ -1,0 +1,20 @@
+# Claude Mobile - Email-based task system
+# Python dependencies
+
+# Email handling
+imapclient>=3.0.1
+pyzmail36>=1.0.5
+
+# Database
+# sqlite3 is built into Python
+
+# Environment and config
+python-dotenv>=1.0.0
+pyyaml>=6.0.1
+
+# Claude Agent SDK (optional - for programmatic control)
+# Uncomment if you want to use SDK instead of CLI
+# claude-agent-sdk>=0.1.0
+
+# Utilities
+watchdog>=3.0.0  # For file watching if needed

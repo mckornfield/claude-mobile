@@ -1,0 +1,75 @@
+[project]
+name = "claude-mobile"
+version = "0.1.0"
+description = "Control Claude Code from your mobile device using email"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Your Name", email = "your-email@example.com" }
+]
+keywords = ["claude", "automation", "email", "mobile", "ai"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "imapclient>=3.0.1",
+    "pyzmail36>=1.0.5",
+    "python-dotenv>=1.0.0",
+    "pyyaml>=6.0.1",
+    "watchdog>=3.0.0",
+    # OAuth2 support for Gmail
+    "google-auth>=2.23.0",
+    "google-auth-oauthlib>=1.1.0",
+    "google-auth-httplib2>=0.1.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+sdk = [
+    # Uncomment if you want to use Claude Agent SDK instead of CLI
+    # "claude-agent-sdk>=0.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/claude-mobile"
+Documentation = "https://github.com/yourusername/claude-mobile#readme"
+Repository = "https://github.com/yourusername/claude-mobile"
+Issues = "https://github.com/yourusername/claude-mobile/issues"
+
+[project.scripts]
+claude-mobile = "daemon:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+ignore = []
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]

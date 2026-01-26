@@ -1,0 +1,106 @@
+# Claude Mobile Configuration
+# Copy this file to config.yaml and fill in your details
+
+# RECOMMENDED SETUP: Use a dedicated Google account for Claude tasks
+# Example: Create "claude-tasks@gmail.com" separate from your personal email
+# Benefits:
+#   - Security isolation (OAuth2 credentials only affect this account)
+#   - Cleaner organization (tasks don't clutter personal inbox)
+#   - Easier debugging and task history review
+#   - Can revoke access without disrupting personal email
+
+email:
+  # IMAP settings for receiving tasks
+  imap_server: "imap.gmail.com"
+  imap_port: 993
+
+  # SMTP settings for sending notifications
+  smtp_server: "smtp.gmail.com"
+  smtp_port: 587
+
+  # Email account
+  username: "claude-tasks@gmail.com"  # Your DEDICATED Claude account
+
+  # Authentication method (RECOMMENDED: OAuth2)
+  use_oauth2: true  # Use OAuth2 (recommended, more secure)
+
+  # OAuth2 configuration (if use_oauth2 is true)
+  # See OAUTH2_SETUP.md for detailed setup instructions
+  oauth2_credentials_path: "credentials.json"  # OAuth2 client credentials from Google Cloud
+  oauth2_token_path: "token.json"              # Where to store access token (auto-created)
+
+  # Legacy password authentication (NOT RECOMMENDED)
+  # Only use if you set use_oauth2 to false
+  # password: ""  # Use CLAUDE_EMAIL_PASSWORD in .env file
+
+  # Email addresses
+  # RECOMMENDED SETUP:
+  #   from_address: Your dedicated Claude account (sends notifications)
+  #   to_address: Your personal/mobile email (receives notifications)
+  from_address: "claude-tasks@gmail.com"     # Dedicated Claude account
+  to_address: "your-personal@gmail.com"       # Your real email (for notifications)
+
+  # Inbox folder to monitor for tasks
+  inbox_folder: "INBOX"
+
+  # SECURITY: Allowed senders (RECOMMENDED)
+  # Only emails from these addresses will be processed as tasks
+  # This is the PRIMARY security mechanism - much more secure than subject prefix
+  # Add your personal email address(es) here
+  allowed_senders:
+    - "your-personal@gmail.com"      # Your personal email
+    # - "another-email@example.com"  # Add more if needed
+
+  # Subject prefix (OPTIONAL)
+  # If set, can be used as additional filtering
+  # Leave empty ("") to process all emails from allowed senders
+  # The entire email body will be treated as the prompt
+  subject_prefix: ""
+
+  # Require subject prefix (default: false)
+  # Set to true if you want to require both allowed sender AND subject prefix
+  # When false (recommended), any email from allowed sender is processed
+  require_subject_prefix: false
+
+  # Poll interval in seconds (how often to check for new emails)
+  poll_interval: 60
+
+  # ============================================================================
+  # AUTHENTICATION SETUP:
+  # ============================================================================
+  # OAuth2 (RECOMMENDED):
+  #   1. Follow OAUTH2_SETUP.md to create Google Cloud credentials
+  #   2. Download credentials.json from Google Cloud Console
+  #   3. Place in project root
+  #   4. Run: python oauth2_helper.py your-email@gmail.com
+  #   5. Browser opens for authorization → grant permissions
+  #   6. token.json is created automatically
+  #   7. Done! Tokens refresh automatically
+  #
+  # Legacy Password (NOT RECOMMENDED):
+  #   1. Set use_oauth2: false
+  #   2. Enable 2FA on Gmail account
+  #   3. Generate App Password at https://myaccount.google.com/apppasswords
+  #   4. Add to .env: CLAUDE_EMAIL_PASSWORD=your-app-password
+  # ============================================================================
+
+claude:
+  # Working directory for Claude Code
+  workspace: "/Users/mkornfield/dev"
+
+  # Default timeout for Claude tasks (in seconds)
+  task_timeout: 3600
+
+  # Path to Claude Code binary (leave empty to use 'claude' in PATH)
+  binary_path: ""
+
+database:
+  # SQLite database path
+  path: "./claude_tasks.db"
+
+logging:
+  # Log file path
+  path: "./claude_mobile.log"
+
+  # Log level (DEBUG, INFO, WARNING, ERROR)
+  level: "INFO"

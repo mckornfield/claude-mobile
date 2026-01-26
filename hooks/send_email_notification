@@ -1,0 +1,11 @@
+#!/bin/bash
+# Claude Code Hook: Send Email Notification Wrapper
+# This wrapper ensures the Python script runs with proper dependencies via uv
+
+# Get the directory where this script is located
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
+
+# Run the Python script using uv to ensure dependencies are available
+cd "$PROJECT_DIR"
+exec uv run python "$SCRIPT_DIR/send_email_notification.py" "$@"
