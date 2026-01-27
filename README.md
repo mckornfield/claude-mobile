@@ -1,4 +1,4 @@
-# Claude Mobile
+# Claude Email
 
 Control Claude Code from your mobile device using email. Send tasks to Claude via email and receive notifications when work is complete.
 
@@ -221,7 +221,7 @@ from your trusted email address.
 
 ### Use a Dedicated Google Account
 
-**Highly Recommended**: Create a separate Google account specifically for Claude Mobile instead of using your personal email.
+**Highly Recommended**: Create a separate Google account specifically for Claude Email instead of using your personal email.
 
 **Why a dedicated account?**
 
@@ -329,7 +329,7 @@ Create `/etc/systemd/system/claude-mobile.service`:
 
 ```ini
 [Unit]
-Description=Claude Mobile Daemon
+Description=Claude Email Daemon
 After=network.target
 
 [Service]

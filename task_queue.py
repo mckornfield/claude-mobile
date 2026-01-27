@@ -1,5 +1,5 @@
 """
-Task Queue Manager for Claude Mobile
+Task Queue Manager for Claude Email
 Handles SQLite database for task queueing and tracking
 """
 

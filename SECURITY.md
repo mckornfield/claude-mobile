@@ -1,6 +1,6 @@
 # Security Model
 
-Claude Mobile uses **sender-based authentication** to ensure only authorized users can execute tasks.
+Claude Email uses **sender-based authentication** to ensure only authorized users can execute tasks.
 
 ## How Security Works
 
@@ -194,7 +194,7 @@ WARNING: Email from unauthorized sender bob@example.com, skipping
 - Enable 2FA on dedicated account
 - Monitor login activity
 - Rotate App Password
-- Use dedicated account ONLY for Claude Mobile
+- Use dedicated account ONLY for Claude Email
 
 ### Scenario 4: Compromised Mac
 

@@ -49,13 +49,6 @@ Documentation = "https://github.com/yourusername/claude-mobile#readme"
 Repository = "https://github.com/yourusername/claude-mobile"
 Issues = "https://github.com/yourusername/claude-mobile/issues"
 
-[project.scripts]
-claude-mobile = "daemon:main"
-
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
-
 [tool.ruff]
 line-length = 120
 target-version = "py39"

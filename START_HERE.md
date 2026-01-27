@@ -1,6 +1,6 @@
 # 👋 Start Here
 
-Welcome to Claude Mobile! This system lets you control Claude Code from your iPhone via email.
+Welcome to Claude Email! This system lets you control Claude Code from your iPhone via email.
 
 ## 📖 Where to Start
 

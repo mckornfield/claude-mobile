@@ -79,7 +79,7 @@ To assign a new task, reply to this email with your instructions.
 Make sure to include "{email_config.get("subject_prefix", "CLAUDE:")}" in the subject line.
 
 ---
-Sent by Claude Mobile
+Sent by Claude Email
 """
 
     html_body = f"""
@@ -111,7 +111,7 @@ Sent by Claude Mobile
     </p>
 
     <p style="color: #999; font-size: 0.8em; margin-top: 30px;">
-        Sent by Claude Mobile
+        Sent by Claude Email
     </p>
 </body>
 </html>

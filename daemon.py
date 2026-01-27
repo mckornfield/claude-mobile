@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Claude Mobile Daemon
+Claude Email Daemon
 Main orchestrator that monitors email and processes tasks
 """
 
@@ -20,8 +20,8 @@ from email_monitor import EmailMonitor
 from task_queue import TaskQueue
 
 
-class ClaudeMobileDaemon:
-    """Main daemon for Claude Mobile"""
+class ClaudeEmailDaemon:
+    """Main daemon for Claude Email"""
 
     def __init__(self, config_path: str = None):
         """
@@ -99,7 +99,7 @@ class ClaudeMobileDaemon:
     def start(self):
         """Start the daemon"""
         self.logger.info("=" * 60)
-        self.logger.info("Starting Claude Mobile Daemon")
+        self.logger.info("Starting Claude Email Daemon")
         self.logger.info("=" * 60)
 
         # Verify Claude Code is available
@@ -147,7 +147,7 @@ class ClaudeMobileDaemon:
 
     def stop(self):
         """Stop the daemon"""
-        self.logger.info("Stopping Claude Mobile Daemon...")
+        self.logger.info("Stopping Claude Email Daemon...")
         self.running = False
 
         # Disconnect email monitor
@@ -219,7 +219,7 @@ def main():
     """Main entry point"""
     import argparse
 
-    parser = argparse.ArgumentParser(description="Claude Mobile Daemon")
+    parser = argparse.ArgumentParser(description="Claude Email Daemon")
     parser.add_argument(
         "--config", default="config.yaml", help="Path to config.yaml (default: config.yaml)"
     )
@@ -242,7 +242,7 @@ def main():
         queued = queue.get_queue_size()
         running = queue.has_running_task()
 
-        print("Claude Mobile - Queue Status")
+        print("Claude Email - Queue Status")
         print("=" * 40)
         print(f"Queued tasks: {queued}")
         print(f"Running task: {'Yes' if running else 'No'}")
@@ -260,7 +260,7 @@ def main():
         sys.exit(0)
 
     # Start daemon
-    daemon = ClaudeMobileDaemon(config_path=args.config)
+    daemon = ClaudeEmailDaemon(config_path=args.config)
     daemon.start()
 
 

@@ -71,7 +71,7 @@ This is what users see when authorizing the app (in this case, just you).
 ### 3.3: Fill in App Information
 
 **App information:**
-- App name: `Claude Mobile`
+- App name: `Claude Email`
 - User support email: Your email address (your-email@gmail.com)
 - App logo: (optional, skip)
 
@@ -125,7 +125,7 @@ Click **"Save and Continue"**
 ### 4.3: Configure Client
 
 1. Application type: **Desktop app**
-2. Name: `Claude Mobile Desktop`
+2. Name: `Claude Email Desktop`
 3. Click **"Create"**
 
 ### 4.4: Download Credentials
@@ -165,12 +165,12 @@ Replace `your-email@gmail.com` with your dedicated Claude account email.
 2. You'll see: "Google hasn't verified this app"
    - This is normal! It's your own app
    - Click **"Advanced"**
-   - Click **"Go to Claude Mobile (unsafe)"** (it's safe, it's your app!)
+   - Click **"Go to Claude Email (unsafe)"** (it's safe, it's your app!)
 
 3. Sign in with your Gmail account (if not already signed in)
 
 4. You'll see permission requests:
-   - "Claude Mobile wants to access your Google Account"
+   - "Claude Email wants to access your Google Account"
    - Shows the scopes you selected
    - Click **"Allow"** (or **"Continue"**)
 
@@ -252,7 +252,7 @@ rm token.json
 
 **Option 2: Revoke in Google Account**
 1. Go to https://myaccount.google.com/permissions
-2. Find "Claude Mobile"
+2. Find "Claude Email"
 3. Click **"Remove Access"**
 
 **Option 3: Use helper script**
@@ -292,7 +292,7 @@ python oauth2_helper.py your-email@gmail.com
 
 **Solution**:
 1. Click **"Advanced"**
-2. Click **"Go to Claude Mobile (unsafe)"**
+2. Click **"Go to Claude Email (unsafe)"**
 3. This is safe - it's your own app!
 
 ### "Access blocked: This app's request is invalid"
@@ -362,7 +362,7 @@ If `credentials.json` or `token.json` are compromised:
 
 2. **Revoke app access**:
    - https://myaccount.google.com/permissions
-   - Remove "Claude Mobile"
+   - Remove "Claude Email"
 
 3. **Re-authorize**:
    ```bash
@@ -436,4 +436,4 @@ A: The system will detect the invalid token and you'll need to re-authorize (run
 
 ---
 
-**All set!** Your Claude Mobile now uses modern OAuth2 authentication. 🎉
+**All set!** Your Claude Email now uses modern OAuth2 authentication. 🎉

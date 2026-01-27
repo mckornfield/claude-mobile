@@ -1,5 +1,5 @@
 """
-Claude Code Runner for Claude Mobile
+Claude Code Runner for Claude Email
 Executes tasks using Claude Code CLI
 """
 
@@ -48,8 +48,8 @@ class ClaudeRunner:
             env["CLAUDE_TASK_SUBJECT"] = subject
             env["CLAUDE_TASK_REPLY_TO"] = task["reply_to"]
 
-            # Build command
-            cmd = [self.binary_path, "--skip-identity-prompt", "--"]
+            # Build command - use --print for non-interactive mode
+            cmd = [self.binary_path, "--print"]
 
             # Run Claude Code
             self.logger.debug(f"Running command: {' '.join(cmd)}")

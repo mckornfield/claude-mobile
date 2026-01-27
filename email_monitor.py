@@ -1,5 +1,5 @@
 """
-Email Monitor for Claude Mobile
+Email Monitor for Claude Email
 Monitors IMAP inbox for task emails and adds them to queue
 """
 
@@ -48,8 +48,11 @@ class EmailMonitor:
             if self.use_oauth2:
                 # OAuth2 authentication
                 self.logger.info("Authenticating with OAuth2...")
-                auth_string = self.oauth2_helper.get_imap_auth_string(self.config["username"])
-                self.imap.authenticate("XOAUTH2", lambda x: auth_string)
+                creds = self.oauth2_helper.get_credentials()
+                user = self.config["username"]
+                # Build raw XOAUTH2 string (imaplib will base64 encode it)
+                auth_string = f"user={user}\x01auth=Bearer {creds.token}\x01\x01"
+                self.imap.authenticate("XOAUTH2", lambda x: auth_string.encode())
                 self.logger.info("Successfully authenticated with OAuth2")
             else:
                 # Legacy password authentication

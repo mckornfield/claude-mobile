@@ -1,10 +1,10 @@
 # Quick Start Guide
 
-Get Claude Mobile running with your existing repository in 5 minutes.
+Get Claude Email running with your existing repository in 5 minutes.
 
 ## Overview
 
-Claude Mobile runs as a daemon on your Mac, monitoring email and executing tasks in your chosen workspace. Here's how to set it up:
+Claude Email runs as a daemon on your Mac, monitoring email and executing tasks in your chosen workspace. Here's how to set it up:
 
 ```
 claude-mobile/          # This repo (daemon runs here)
@@ -20,7 +20,7 @@ your-project/          # Your actual work repository
 
 ## Step-by-Step Setup
 
-### 1. Install Claude Mobile
+### 1. Install Claude Email
 
 ```bash
 # Install uv (if you don't have it)
@@ -117,7 +117,7 @@ python daemon.py --status
 python daemon.py
 
 # You should see:
-# Starting Claude Mobile Daemon
+# Starting Claude Email Daemon
 # Email monitor thread started
 # Task processor thread started
 # Daemon is running. Press Ctrl+C to stop.
@@ -185,7 +185,7 @@ Please cd into /Users/mkornfield/dev/my-mobile-app and run the tests.
 Fix any failures you find.
 ```
 
-### Option 3: Multiple Claude Mobile Instances (Advanced)
+### Option 3: Multiple Claude Email Instances (Advanced)
 
 Run separate instances for different projects:
 
@@ -258,7 +258,7 @@ Please:
 
 ## Repository Integration Best Practices
 
-### 1. Add Claude Mobile Info to Your Project
+### 1. Add Claude Email Info to Your Project
 
 In your actual project, optionally create `.claude/settings.json`:
 

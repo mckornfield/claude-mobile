@@ -139,7 +139,7 @@ python daemon.py --status
 1. From your phone (using your-personal@gmail.com), compose a new email
 2. **To**: `claude-tasks@gmail.com` (your dedicated account)
 3. **Subject**: `Test from mobile` (any subject works!)
-4. **Body**: `Please create a file called test.txt with the content "Hello from Claude Mobile!"`
+4. **Body**: `Please create a file called test.txt with the content "Hello from Claude Email!"`
 5. Send the email
 
 **Note**: No "CLAUDE:" prefix needed! The system uses sender authentication instead.
