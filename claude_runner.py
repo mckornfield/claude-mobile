@@ -47,12 +47,15 @@ class ClaudeRunner:
             env["CLAUDE_TASK_ID"] = str(task_id)
             env["CLAUDE_TASK_SUBJECT"] = subject
             env["CLAUDE_TASK_REPLY_TO"] = task["reply_to"]
+            env["CLAUDE_SEND_EMAIL_NOTIFICATIONS"] = "true"
 
             # Build command - use --print for non-interactive mode
-            cmd = [self.binary_path, "--print"]
+            # Use --dangerously-skip-permissions for automated/headless operation
+            # Pass prompt as argument (not stdin)
+            cmd = [self.binary_path, "--print", "--dangerously-skip-permissions", "--verbose", "--model", "sonnet", prompt]
 
             # Run Claude Code
-            self.logger.debug(f"Running command: {' '.join(cmd)}")
+            self.logger.debug(f"Running command: {cmd[0]} {cmd[1]} {cmd[2]} <prompt>")
             self.logger.debug(f"Workspace: {self.workspace}")
             self.logger.debug(f"Prompt: {prompt[:100]}...")
 
@@ -66,12 +69,14 @@ class ClaudeRunner:
                 text=True,
             )
 
-            # Send prompt and get output
-            stdout, stderr = process.communicate(input=prompt, timeout=self.task_timeout)
+            # Wait for completion
+            stdout, stderr = process.communicate(timeout=self.task_timeout)
 
             # Check return code
             if process.returncode == 0:
                 self.logger.info(f"Task {task_id} completed successfully")
+                if stderr:
+                    self.logger.debug(f"Task {task_id} stderr: {stderr}")
                 return True, stdout
             else:
                 self.logger.error(f"Task {task_id} failed with code {process.returncode}")
